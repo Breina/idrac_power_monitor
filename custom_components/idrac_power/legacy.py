@@ -14,6 +14,7 @@ import re
 import time
 import xml.etree.ElementTree as ET
 from datetime import UTC, datetime
+from urllib.parse import urlencode
 
 import aiohttp
 
@@ -119,6 +120,8 @@ class IdracLegacy(IdracClient):
         self._logged_in = False
         # Set when the iDRAC has no /data API at all (iDRAC 9)
         self.missing = False
+        # iDRAC 7/8 take plain URL-encoded credentials; the "@0xx" escaping is iDRAC 6 only
+        self.plain_credentials = False
         # One session, reused across polls: an iDRAC 6 only has a handful of them
         self._lock = asyncio.Lock()
         self._alerts: list[Alert] | None = None
@@ -136,7 +139,10 @@ class IdracLegacy(IdracClient):
     async def _login(self) -> None:
         await self._request('GET', START_PAGE)
         # Field order matters to iDRAC 6 ("user" first), hence the hand-built body
-        body = f'user={escape_credential(self.username)}&password={escape_credential(self.password)}'
+        if self.plain_credentials:
+            body = urlencode({'user': self.username, 'password': self.password})
+        else:
+            body = f'user={escape_credential(self.username)}&password={escape_credential(self.password)}'
         response = await self._request('POST', LOGIN, data=body.encode(),
                                        headers={'Content-Type': 'application/x-www-form-urlencoded'})
         if response.status == 404:
