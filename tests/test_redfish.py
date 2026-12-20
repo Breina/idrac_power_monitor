@@ -7,7 +7,7 @@ from pytest_homeassistant_custom_component.test_util.aiohttp import AiohttpClien
 from custom_components.idrac_power import redfish
 from custom_components.idrac_power.const import DOMAIN
 
-from .common import BASE, CHASSIS, IDRAC8, serve, setup
+from .common import BASE, CHASSIS, CONFIG, IDRAC8, serve, setup
 
 
 async def test_idrac8_entities_keep_1x_unique_ids(hass: HomeAssistant, aioclient_mock: AiohttpClientMocker):
@@ -128,6 +128,18 @@ async def test_refused_energy_login_is_not_retried(hass: HomeAssistant, aioclien
     assert logins(aioclient_mock) == 1
     assert entry.state is ConfigEntryState.LOADED
     assert entry.runtime_data.client.diagnostics()['energy_unsupported'] == ['data']
+
+
+async def test_energy_login_sends_plain_url_encoded_credentials(hass: HomeAssistant,
+                                                                 aioclient_mock: AiohttpClientMocker):
+    """#59: iDRAC 7/8 reject the iDRAC 6 "@0xx" escaping of the password."""
+    aioclient_mock.get(f'{BASE}/Managers/iDRAC.Embedded.1', json={'FirmwareVersion': '2.65.65.65'})
+    aioclient_mock.get('https://10.0.0.2/start.html', text='')
+    aioclient_mock.post('https://10.0.0.2/data/login', text='<root><authResult>1</authResult></root>')
+    serve(aioclient_mock, IDRAC8)
+    await setup(hass, {**CONFIG, 'password': 'p@ss(w)rd&1+'})
+    login = next(call for call in aioclient_mock.mock_calls if str(call[1]).endswith('/data/login'))
+    assert login[2] == b'user=root&password=p%40ss%28w%29rd%261%2B'
 
 
 async def test_refused_sysmgmt_login_is_not_retried(hass: HomeAssistant, aioclient_mock: AiohttpClientMocker,
