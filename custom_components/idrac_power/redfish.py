@@ -510,7 +510,8 @@ class IdracRedfish(IdracClient):
         if self._data_api is None:
             self._data_api = IdracLegacy(self.session, self.ssl_context, self.host, self.username,
                                          self.password)
-            # Only reached on iDRAC 7/8, whose /data/login rejects the iDRAC 6 escaping (#59)
+            # Reached on iDRAC 7/8 and on iDRAC 9 before firmware 7.x; the 7/8 /data/login
+            # rejects the iDRAC 6 escaping (#59)
             self._data_api.plain_credentials = True
         try:
             return await self._data_api.fetch_energy()
