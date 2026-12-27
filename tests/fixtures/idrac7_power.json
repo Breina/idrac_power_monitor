@@ -1,0 +1,744 @@
+{
+  "@odata.context": "/redfish/v1/$metadata#Chassis/Members/System.Embedded.1/Power/$entity",
+  "@odata.id": "/redfish/v1/Chassis/System.Embedded.1/Power",
+  "@odata.type": "#Power1.0.0.Power",
+  "Description": "Power",
+  "Id": "Power",
+  "Name": "Power",
+  "PowerControl": [
+    {
+      "@odata.id": "/redfish/v1/Chassis/System.Embedded.1/Power/PowerControl",
+      "MemberID": "PowerControl",
+      "Name": "System Power Control",
+      "PowerAllocatedWatts": 750,
+      "PowerAvailableWatts": 0,
+      "PowerCapacityWatts": 980,
+      "PowerConsumedWatts": 240,
+      "PowerLimit": {
+        "CorrectionInMs": 0,
+        "LimitException": "HardPowerOff",
+        "LimitInWatts": 217
+      },
+      "PowerMetrics": {
+        "AverageConsumedWatts": 226,
+        "IntervalInMin": 60,
+        "MaxConsumedWatts": 312,
+        "MinConsumedWatts": 186
+      },
+      "PowerRequestedWatts": 452,
+      "RelatedItem": [
+        {
+          "@odata.id": "/redfish/v1/Chassis/System.Embedded.1"
+        },
+        {
+          "@odata.id": "/redfish/v1/Systems/System.Embedded.1"
+        }
+      ]
+    }
+  ],
+  "PowerSupplies": [
+    {
+      "@odata.id": "/redfish/v1/Chassis/System.Embedded.1/Power/PowerSupplies/PSU.Slot.1",
+      "FirmwareVersion": "07.2B.7D",
+      "LastPowerOutputWatts": 750,
+      "LineInputVoltage": 264,
+      "LineInputVoltageType": "Unknown",
+      "MemberID": "PSU.Slot.1",
+      "Model": "PWR SPLY,750WP,RDNT,DELTA     ",
+      "Name": "PS1 Status",
+      "PartNumber": "05NF18A01",
+      "PowerCapacityWatts": 750,
+      "PowerSupplyType": "AC",
+      "Redundancy": [
+        {
+          "@odata.id": "/redfish/v1/Chassis/System.Embedded.1/Power/Redundancy/iDRAC.Embedded.1#SystemBoardPSRedundancy"
+        }
+      ],
+      "RelatedItem": [
+        {
+          "@odata.id": "/redfish/v1/Chassis/System.Embedded.1"
+        }
+      ],
+      "SerialNumber": "CN179722CVBDOR",
+      "SparePartNumber": "05NF18A01",
+      "Status": {
+        "Health": "OK",
+        "State": "Enabled"
+      }
+    },
+    {
+      "@odata.id": "/redfish/v1/Chassis/System.Embedded.1/Power/PowerSupplies/PSU.Slot.2",
+      "FirmwareVersion": "07.2B.7D",
+      "LastPowerOutputWatts": 750,
+      "LineInputVoltage": 264,
+      "LineInputVoltageType": "Unknown",
+      "MemberID": "PSU.Slot.2",
+      "Model": "PWR SPLY,750WP,RDNT,DELTA     ",
+      "Name": "PS2 Status",
+      "PartNumber": "05NF18A01",
+      "PowerCapacityWatts": 750,
+      "PowerSupplyType": "AC",
+      "Redundancy": [
+        {
+          "@odata.id": "/redfish/v1/Chassis/System.Embedded.1/Power/Redundancy/iDRAC.Embedded.1#SystemBoardPSRedundancy"
+        }
+      ],
+      "RelatedItem": [
+        {
+          "@odata.id": "/redfish/v1/Chassis/System.Embedded.1"
+        }
+      ],
+      "SerialNumber": "CN179722CVBDNO",
+      "SparePartNumber": "05NF18A01",
+      "Status": {
+        "Health": "OK",
+        "State": "Enabled"
+      }
+    }
+  ],
+  "Redundancy": [
+    {
+      "@odata.id": "/redfish/v1/Chassis/System.Embedded.1/Power/Redundancy/iDRAC.Embedded.1#SystemBoardPSRedundancy",
+      "MaxNumSupported": 4,
+      "MemberID": "iDRAC.Embedded.1#SystemBoardPSRedundancy",
+      "MinNumNeeded": 2,
+      "Mode": "N+1",
+      "Name": "System Board PS Redundancy",
+      "RedundancySet": [
+        {
+          "@odata.id": "/redfish/v1/Chassis/System.Embedded.1/Power/PowerSupplies/PSU.Slot.1"
+        },
+        {
+          "@odata.id": "/redfish/v1/Chassis/System.Embedded.1/Power/PowerSupplies/PSU.Slot.2"
+        }
+      ],
+      "Status": {
+        "Health": "Ok",
+        "State": "Enabled"
+      }
+    }
+  ],
+  "Voltages": [
+    {
+      "@odata.id": "/redfish/v1/Chassis/System.Embedded.1/Sensors/Voltages/iDRAC.Embedded.1#CPU1VCOREPG",
+      "LowerThresholdCritical": null,
+      "LowerThresholdFatal": null,
+      "LowerThresholdNonCritical": null,
+      "MaxReadingRange": 0,
+      "MemberID": "iDRAC.Embedded.1#CPU1VCOREPG",
+      "MinReadingRange": 0,
+      "Name": "CPU1 VCORE PG",
+      "PhysicalContext": "CPU",
+      "ReadingVolts": 1,
+      "RelatedItem": {
+        "@odata.id": "/redfish/v1/Systems/System.Embedded.1/Processors/CPU.Socket.1"
+      },
+      "SensorNumber": 35,
+      "Status": {
+        "Health": "OK",
+        "State": "Enabled"
+      },
+      "UpperThresholdCritical": null,
+      "UpperThresholdFatal": null,
+      "UpperThresholdNonCritical": null
+    },
+    {
+      "@odata.id": "/redfish/v1/Chassis/System.Embedded.1/Sensors/Voltages/iDRAC.Embedded.1#CPU2VCOREPG",
+      "LowerThresholdCritical": null,
+      "LowerThresholdFatal": null,
+      "LowerThresholdNonCritical": null,
+      "MaxReadingRange": 0,
+      "MemberID": "iDRAC.Embedded.1#CPU2VCOREPG",
+      "MinReadingRange": 0,
+      "Name": "CPU2 VCORE PG",
+      "PhysicalContext": "CPU",
+      "ReadingVolts": 1,
+      "RelatedItem": {
+        "@odata.id": "/redfish/v1/Systems/System.Embedded.1/Processors/CPU.Socket.2"
+      },
+      "SensorNumber": 36,
+      "Status": {
+        "Health": "OK",
+        "State": "Enabled"
+      },
+      "UpperThresholdCritical": null,
+      "UpperThresholdFatal": null,
+      "UpperThresholdNonCritical": null
+    },
+    {
+      "@odata.id": "/redfish/v1/Chassis/System.Embedded.1/Sensors/Voltages/iDRAC.Embedded.1#SystemBoard3.3VPG",
+      "LowerThresholdCritical": null,
+      "LowerThresholdFatal": null,
+      "LowerThresholdNonCritical": null,
+      "MaxReadingRange": 0,
+      "MemberID": "iDRAC.Embedded.1#SystemBoard3.3VPG",
+      "MinReadingRange": 0,
+      "Name": "System Board 3.3V PG",
+      "PhysicalContext": "SystemBoard",
+      "ReadingVolts": 1,
+      "RelatedItem": {
+        "@odata.id": "/redfish/v1/Chassis/System.Embedded.1"
+      },
+      "SensorNumber": 25,
+      "Status": {
+        "Health": "OK",
+        "State": "Enabled"
+      },
+      "UpperThresholdCritical": null,
+      "UpperThresholdFatal": null,
+      "UpperThresholdNonCritical": null
+    },
+    {
+      "@odata.id": "/redfish/v1/Chassis/System.Embedded.1/Sensors/Voltages/iDRAC.Embedded.1#SystemBoard5VPG",
+      "LowerThresholdCritical": null,
+      "LowerThresholdFatal": null,
+      "LowerThresholdNonCritical": null,
+      "MaxReadingRange": 0,
+      "MemberID": "iDRAC.Embedded.1#SystemBoard5VPG",
+      "MinReadingRange": 0,
+      "Name": "System Board 5V PG",
+      "PhysicalContext": "SystemBoard",
+      "ReadingVolts": 1,
+      "RelatedItem": {
+        "@odata.id": "/redfish/v1/Chassis/System.Embedded.1"
+      },
+      "SensorNumber": 26,
+      "Status": {
+        "Health": "OK",
+        "State": "Enabled"
+      },
+      "UpperThresholdCritical": null,
+      "UpperThresholdFatal": null,
+      "UpperThresholdNonCritical": null
+    },
+    {
+      "@odata.id": "/redfish/v1/Chassis/System.Embedded.1/Sensors/Voltages/iDRAC.Embedded.1#CPU2PLLPG",
+      "LowerThresholdCritical": null,
+      "LowerThresholdFatal": null,
+      "LowerThresholdNonCritical": null,
+      "MaxReadingRange": 0,
+      "MemberID": "iDRAC.Embedded.1#CPU2PLLPG",
+      "MinReadingRange": 0,
+      "Name": "CPU2 PLL PG",
+      "PhysicalContext": "CPU",
+      "ReadingVolts": 1,
+      "RelatedItem": {
+        "@odata.id": "/redfish/v1/Systems/System.Embedded.1/Processors/CPU.Socket.2"
+      },
+      "SensorNumber": 34,
+      "Status": {
+        "Health": "OK",
+        "State": "Enabled"
+      },
+      "UpperThresholdCritical": null,
+      "UpperThresholdFatal": null,
+      "UpperThresholdNonCritical": null
+    },
+    {
+      "@odata.id": "/redfish/v1/Chassis/System.Embedded.1/Sensors/Voltages/iDRAC.Embedded.1#CPU1PLLPG",
+      "LowerThresholdCritical": null,
+      "LowerThresholdFatal": null,
+      "LowerThresholdNonCritical": null,
+      "MaxReadingRange": 0,
+      "MemberID": "iDRAC.Embedded.1#CPU1PLLPG",
+      "MinReadingRange": 0,
+      "Name": "CPU1 PLL PG",
+      "PhysicalContext": "CPU",
+      "ReadingVolts": 1,
+      "RelatedItem": {
+        "@odata.id": "/redfish/v1/Systems/System.Embedded.1/Processors/CPU.Socket.1"
+      },
+      "SensorNumber": 37,
+      "Status": {
+        "Health": "OK",
+        "State": "Enabled"
+      },
+      "UpperThresholdCritical": null,
+      "UpperThresholdFatal": null,
+      "UpperThresholdNonCritical": null
+    },
+    {
+      "@odata.id": "/redfish/v1/Chassis/System.Embedded.1/Sensors/Voltages/iDRAC.Embedded.1#SystemBoard1.1VPG",
+      "LowerThresholdCritical": null,
+      "LowerThresholdFatal": null,
+      "LowerThresholdNonCritical": null,
+      "MaxReadingRange": 0,
+      "MemberID": "iDRAC.Embedded.1#SystemBoard1.1VPG",
+      "MinReadingRange": 0,
+      "Name": "System Board 1.1V PG",
+      "PhysicalContext": "SystemBoard",
+      "ReadingVolts": 1,
+      "RelatedItem": {
+        "@odata.id": "/redfish/v1/Chassis/System.Embedded.1"
+      },
+      "SensorNumber": 39,
+      "Status": {
+        "Health": "OK",
+        "State": "Enabled"
+      },
+      "UpperThresholdCritical": null,
+      "UpperThresholdFatal": null,
+      "UpperThresholdNonCritical": null
+    },
+    {
+      "@odata.id": "/redfish/v1/Chassis/System.Embedded.1/Sensors/Voltages/iDRAC.Embedded.1#CPU1M23VDDQPG",
+      "LowerThresholdCritical": null,
+      "LowerThresholdFatal": null,
+      "LowerThresholdNonCritical": null,
+      "MaxReadingRange": 0,
+      "MemberID": "iDRAC.Embedded.1#CPU1M23VDDQPG",
+      "MinReadingRange": 0,
+      "Name": "CPU1 M23 VDDQ PG",
+      "PhysicalContext": "CPU",
+      "ReadingVolts": 1,
+      "RelatedItem": {
+        "@odata.id": "/redfish/v1/Systems/System.Embedded.1/Processors/CPU.Socket.1"
+      },
+      "SensorNumber": 21,
+      "Status": {
+        "Health": "OK",
+        "State": "Enabled"
+      },
+      "UpperThresholdCritical": null,
+      "UpperThresholdFatal": null,
+      "UpperThresholdNonCritical": null
+    },
+    {
+      "@odata.id": "/redfish/v1/Chassis/System.Embedded.1/Sensors/Voltages/iDRAC.Embedded.1#CPU1M23VTTPG",
+      "LowerThresholdCritical": null,
+      "LowerThresholdFatal": null,
+      "LowerThresholdNonCritical": null,
+      "MaxReadingRange": 0,
+      "MemberID": "iDRAC.Embedded.1#CPU1M23VTTPG",
+      "MinReadingRange": 0,
+      "Name": "CPU1 M23 VTT PG",
+      "PhysicalContext": "CPU",
+      "ReadingVolts": 1,
+      "RelatedItem": {
+        "@odata.id": "/redfish/v1/Systems/System.Embedded.1/Processors/CPU.Socket.1"
+      },
+      "SensorNumber": 22,
+      "Status": {
+        "Health": "OK",
+        "State": "Enabled"
+      },
+      "UpperThresholdCritical": null,
+      "UpperThresholdFatal": null,
+      "UpperThresholdNonCritical": null
+    },
+    {
+      "@odata.id": "/redfish/v1/Chassis/System.Embedded.1/Sensors/Voltages/iDRAC.Embedded.1#SystemBoardFETDRVPG",
+      "LowerThresholdCritical": null,
+      "LowerThresholdFatal": null,
+      "LowerThresholdNonCritical": null,
+      "MaxReadingRange": 0,
+      "MemberID": "iDRAC.Embedded.1#SystemBoardFETDRVPG",
+      "MinReadingRange": 0,
+      "Name": "System Board FETDRV PG",
+      "PhysicalContext": "SystemBoard",
+      "ReadingVolts": 1,
+      "RelatedItem": {
+        "@odata.id": "/redfish/v1/Chassis/System.Embedded.1"
+      },
+      "SensorNumber": 33,
+      "Status": {
+        "Health": "OK",
+        "State": "Enabled"
+      },
+      "UpperThresholdCritical": null,
+      "UpperThresholdFatal": null,
+      "UpperThresholdNonCritical": null
+    },
+    {
+      "@odata.id": "/redfish/v1/Chassis/System.Embedded.1/Sensors/Voltages/iDRAC.Embedded.1#CPU2VSAPG",
+      "LowerThresholdCritical": null,
+      "LowerThresholdFatal": null,
+      "LowerThresholdNonCritical": null,
+      "MaxReadingRange": 0,
+      "MemberID": "iDRAC.Embedded.1#CPU2VSAPG",
+      "MinReadingRange": 0,
+      "Name": "CPU2 VSA PG",
+      "PhysicalContext": "CPU",
+      "ReadingVolts": 1,
+      "RelatedItem": {
+        "@odata.id": "/redfish/v1/Systems/System.Embedded.1/Processors/CPU.Socket.2"
+      },
+      "SensorNumber": 41,
+      "Status": {
+        "Health": "OK",
+        "State": "Enabled"
+      },
+      "UpperThresholdCritical": null,
+      "UpperThresholdFatal": null,
+      "UpperThresholdNonCritical": null
+    },
+    {
+      "@odata.id": "/redfish/v1/Chassis/System.Embedded.1/Sensors/Voltages/iDRAC.Embedded.1#CPU1VSAPG",
+      "LowerThresholdCritical": null,
+      "LowerThresholdFatal": null,
+      "LowerThresholdNonCritical": null,
+      "MaxReadingRange": 0,
+      "MemberID": "iDRAC.Embedded.1#CPU1VSAPG",
+      "MinReadingRange": 0,
+      "Name": "CPU1 VSA PG",
+      "PhysicalContext": "CPU",
+      "ReadingVolts": 1,
+      "RelatedItem": {
+        "@odata.id": "/redfish/v1/Systems/System.Embedded.1/Processors/CPU.Socket.1"
+      },
+      "SensorNumber": 43,
+      "Status": {
+        "Health": "OK",
+        "State": "Enabled"
+      },
+      "UpperThresholdCritical": null,
+      "UpperThresholdFatal": null,
+      "UpperThresholdNonCritical": null
+    },
+    {
+      "@odata.id": "/redfish/v1/Chassis/System.Embedded.1/Sensors/Voltages/iDRAC.Embedded.1#CPU2M01VDDQPG",
+      "LowerThresholdCritical": null,
+      "LowerThresholdFatal": null,
+      "LowerThresholdNonCritical": null,
+      "MaxReadingRange": 0,
+      "MemberID": "iDRAC.Embedded.1#CPU2M01VDDQPG",
+      "MinReadingRange": 0,
+      "Name": "CPU2 M01 VDDQ PG",
+      "PhysicalContext": "CPU",
+      "ReadingVolts": 1,
+      "RelatedItem": {
+        "@odata.id": "/redfish/v1/Systems/System.Embedded.1/Processors/CPU.Socket.2"
+      },
+      "SensorNumber": 27,
+      "Status": {
+        "Health": "OK",
+        "State": "Enabled"
+      },
+      "UpperThresholdCritical": null,
+      "UpperThresholdFatal": null,
+      "UpperThresholdNonCritical": null
+    },
+    {
+      "@odata.id": "/redfish/v1/Chassis/System.Embedded.1/Sensors/Voltages/iDRAC.Embedded.1#CPU1M01VDDQPG",
+      "LowerThresholdCritical": null,
+      "LowerThresholdFatal": null,
+      "LowerThresholdNonCritical": null,
+      "MaxReadingRange": 0,
+      "MemberID": "iDRAC.Embedded.1#CPU1M01VDDQPG",
+      "MinReadingRange": 0,
+      "Name": "CPU1 M01 VDDQ PG",
+      "PhysicalContext": "CPU",
+      "ReadingVolts": 1,
+      "RelatedItem": {
+        "@odata.id": "/redfish/v1/Systems/System.Embedded.1/Processors/CPU.Socket.1"
+      },
+      "SensorNumber": 30,
+      "Status": {
+        "Health": "OK",
+        "State": "Enabled"
+      },
+      "UpperThresholdCritical": null,
+      "UpperThresholdFatal": null,
+      "UpperThresholdNonCritical": null
+    },
+    {
+      "@odata.id": "/redfish/v1/Chassis/System.Embedded.1/Sensors/Voltages/iDRAC.Embedded.1#CPU2M23VTTPG",
+      "LowerThresholdCritical": null,
+      "LowerThresholdFatal": null,
+      "LowerThresholdNonCritical": null,
+      "MaxReadingRange": 0,
+      "MemberID": "iDRAC.Embedded.1#CPU2M23VTTPG",
+      "MinReadingRange": 0,
+      "Name": "CPU2 M23 VTT PG",
+      "PhysicalContext": "CPU",
+      "ReadingVolts": 1,
+      "RelatedItem": {
+        "@odata.id": "/redfish/v1/Systems/System.Embedded.1/Processors/CPU.Socket.2"
+      },
+      "SensorNumber": 46,
+      "Status": {
+        "Health": "OK",
+        "State": "Enabled"
+      },
+      "UpperThresholdCritical": null,
+      "UpperThresholdFatal": null,
+      "UpperThresholdNonCritical": null
+    },
+    {
+      "@odata.id": "/redfish/v1/Chassis/System.Embedded.1/Sensors/Voltages/iDRAC.Embedded.1#CPU2M01VTTPG",
+      "LowerThresholdCritical": null,
+      "LowerThresholdFatal": null,
+      "LowerThresholdNonCritical": null,
+      "MaxReadingRange": 0,
+      "MemberID": "iDRAC.Embedded.1#CPU2M01VTTPG",
+      "MinReadingRange": 0,
+      "Name": "CPU2 M01 VTT PG",
+      "PhysicalContext": "CPU",
+      "ReadingVolts": 1,
+      "RelatedItem": {
+        "@odata.id": "/redfish/v1/Systems/System.Embedded.1/Processors/CPU.Socket.2"
+      },
+      "SensorNumber": 28,
+      "Status": {
+        "Health": "OK",
+        "State": "Enabled"
+      },
+      "UpperThresholdCritical": null,
+      "UpperThresholdFatal": null,
+      "UpperThresholdNonCritical": null
+    },
+    {
+      "@odata.id": "/redfish/v1/Chassis/System.Embedded.1/Sensors/Voltages/iDRAC.Embedded.1#CPU2VTTPG",
+      "LowerThresholdCritical": null,
+      "LowerThresholdFatal": null,
+      "LowerThresholdNonCritical": null,
+      "MaxReadingRange": 0,
+      "MemberID": "iDRAC.Embedded.1#CPU2VTTPG",
+      "MinReadingRange": 0,
+      "Name": "CPU2 VTT PG",
+      "PhysicalContext": "CPU",
+      "ReadingVolts": 1,
+      "RelatedItem": {
+        "@odata.id": "/redfish/v1/Systems/System.Embedded.1/Processors/CPU.Socket.2"
+      },
+      "SensorNumber": 31,
+      "Status": {
+        "Health": "OK",
+        "State": "Enabled"
+      },
+      "UpperThresholdCritical": null,
+      "UpperThresholdFatal": null,
+      "UpperThresholdNonCritical": null
+    },
+    {
+      "@odata.id": "/redfish/v1/Chassis/System.Embedded.1/Sensors/Voltages/iDRAC.Embedded.1#CPU1VTTPG",
+      "LowerThresholdCritical": null,
+      "LowerThresholdFatal": null,
+      "LowerThresholdNonCritical": null,
+      "MaxReadingRange": 0,
+      "MemberID": "iDRAC.Embedded.1#CPU1VTTPG",
+      "MinReadingRange": 0,
+      "Name": "CPU1 VTT PG",
+      "PhysicalContext": "CPU",
+      "ReadingVolts": 1,
+      "RelatedItem": {
+        "@odata.id": "/redfish/v1/Systems/System.Embedded.1/Processors/CPU.Socket.1"
+      },
+      "SensorNumber": 32,
+      "Status": {
+        "Health": "OK",
+        "State": "Enabled"
+      },
+      "UpperThresholdCritical": null,
+      "UpperThresholdFatal": null,
+      "UpperThresholdNonCritical": null
+    },
+    {
+      "@odata.id": "/redfish/v1/Chassis/System.Embedded.1/Sensors/Voltages/iDRAC.Embedded.1#CPU2M23VDDQPG",
+      "LowerThresholdCritical": null,
+      "LowerThresholdFatal": null,
+      "LowerThresholdNonCritical": null,
+      "MaxReadingRange": 0,
+      "MemberID": "iDRAC.Embedded.1#CPU2M23VDDQPG",
+      "MinReadingRange": 0,
+      "Name": "CPU2 M23 VDDQ PG",
+      "PhysicalContext": "CPU",
+      "ReadingVolts": 1,
+      "RelatedItem": {
+        "@odata.id": "/redfish/v1/Systems/System.Embedded.1/Processors/CPU.Socket.2"
+      },
+      "SensorNumber": 29,
+      "Status": {
+        "Health": "OK",
+        "State": "Enabled"
+      },
+      "UpperThresholdCritical": null,
+      "UpperThresholdFatal": null,
+      "UpperThresholdNonCritical": null
+    },
+    {
+      "@odata.id": "/redfish/v1/Chassis/System.Embedded.1/Sensors/Voltages/iDRAC.Embedded.1#SystemBoard1.5VPG",
+      "LowerThresholdCritical": null,
+      "LowerThresholdFatal": null,
+      "LowerThresholdNonCritical": null,
+      "MaxReadingRange": 0,
+      "MemberID": "iDRAC.Embedded.1#SystemBoard1.5VPG",
+      "MinReadingRange": 0,
+      "Name": "System Board 1.5V PG",
+      "PhysicalContext": "SystemBoard",
+      "ReadingVolts": 1,
+      "RelatedItem": {
+        "@odata.id": "/redfish/v1/Chassis/System.Embedded.1"
+      },
+      "SensorNumber": 40,
+      "Status": {
+        "Health": "OK",
+        "State": "Enabled"
+      },
+      "UpperThresholdCritical": null,
+      "UpperThresholdFatal": null,
+      "UpperThresholdNonCritical": null
+    },
+    {
+      "@odata.id": "/redfish/v1/Chassis/System.Embedded.1/Sensors/Voltages/iDRAC.Embedded.1#SystemBoardPS2PGFail",
+      "LowerThresholdCritical": null,
+      "LowerThresholdFatal": null,
+      "LowerThresholdNonCritical": null,
+      "MaxReadingRange": 0,
+      "MemberID": "iDRAC.Embedded.1#SystemBoardPS2PGFail",
+      "MinReadingRange": 0,
+      "Name": "System Board PS2 PG Fail",
+      "PhysicalContext": "SystemBoard",
+      "ReadingVolts": 1,
+      "RelatedItem": {
+        "@odata.id": "/redfish/v1/Chassis/System.Embedded.1"
+      },
+      "SensorNumber": 44,
+      "Status": {
+        "Health": "OK",
+        "State": "Enabled"
+      },
+      "UpperThresholdCritical": null,
+      "UpperThresholdFatal": null,
+      "UpperThresholdNonCritical": null
+    },
+    {
+      "@odata.id": "/redfish/v1/Chassis/System.Embedded.1/Sensors/Voltages/iDRAC.Embedded.1#SystemBoardPS1PGFail",
+      "LowerThresholdCritical": null,
+      "LowerThresholdFatal": null,
+      "LowerThresholdNonCritical": null,
+      "MaxReadingRange": 0,
+      "MemberID": "iDRAC.Embedded.1#SystemBoardPS1PGFail",
+      "MinReadingRange": 0,
+      "Name": "System Board PS1 PG Fail",
+      "PhysicalContext": "SystemBoard",
+      "ReadingVolts": 1,
+      "RelatedItem": {
+        "@odata.id": "/redfish/v1/Chassis/System.Embedded.1"
+      },
+      "SensorNumber": 45,
+      "Status": {
+        "Health": "OK",
+        "State": "Enabled"
+      },
+      "UpperThresholdCritical": null,
+      "UpperThresholdFatal": null,
+      "UpperThresholdNonCritical": null
+    },
+    {
+      "@odata.id": "/redfish/v1/Chassis/System.Embedded.1/Sensors/Voltages/iDRAC.Embedded.1#SystemBoard1.25VAUXPG",
+      "LowerThresholdCritical": null,
+      "LowerThresholdFatal": null,
+      "LowerThresholdNonCritical": null,
+      "MaxReadingRange": 0,
+      "MemberID": "iDRAC.Embedded.1#SystemBoard1.25VAUXPG",
+      "MinReadingRange": 0,
+      "Name": "System Board 1.25V AUX PG",
+      "PhysicalContext": "SystemBoard",
+      "ReadingVolts": 1,
+      "RelatedItem": {
+        "@odata.id": "/redfish/v1/Chassis/System.Embedded.1"
+      },
+      "SensorNumber": 42,
+      "Status": {
+        "Health": "OK",
+        "State": "Enabled"
+      },
+      "UpperThresholdCritical": null,
+      "UpperThresholdFatal": null,
+      "UpperThresholdNonCritical": null
+    },
+    {
+      "@odata.id": "/redfish/v1/Chassis/System.Embedded.1/Sensors/Voltages/iDRAC.Embedded.1#SystemBoardBP1PG",
+      "LowerThresholdCritical": null,
+      "LowerThresholdFatal": null,
+      "LowerThresholdNonCritical": null,
+      "MaxReadingRange": 0,
+      "MemberID": "iDRAC.Embedded.1#SystemBoardBP1PG",
+      "MinReadingRange": 0,
+      "Name": "System Board BP1 PG",
+      "PhysicalContext": "SystemBoard",
+      "ReadingVolts": 1,
+      "RelatedItem": {
+        "@odata.id": "/redfish/v1/Chassis/System.Embedded.1"
+      },
+      "SensorNumber": 247,
+      "Status": {
+        "Health": "OK",
+        "State": "Enabled"
+      },
+      "UpperThresholdCritical": null,
+      "UpperThresholdFatal": null,
+      "UpperThresholdNonCritical": null
+    },
+    {
+      "@odata.id": "/redfish/v1/Chassis/System.Embedded.1/Sensors/Voltages/iDRAC.Embedded.1#CPU1M01VTTPG",
+      "LowerThresholdCritical": null,
+      "LowerThresholdFatal": null,
+      "LowerThresholdNonCritical": null,
+      "MaxReadingRange": 0,
+      "MemberID": "iDRAC.Embedded.1#CPU1M01VTTPG",
+      "MinReadingRange": 0,
+      "Name": "CPU1 M01 VTT PG",
+      "PhysicalContext": "CPU",
+      "ReadingVolts": 1,
+      "RelatedItem": {
+        "@odata.id": "/redfish/v1/Systems/System.Embedded.1/Processors/CPU.Socket.1"
+      },
+      "SensorNumber": 20,
+      "Status": {
+        "Health": "OK",
+        "State": "Enabled"
+      },
+      "UpperThresholdCritical": null,
+      "UpperThresholdFatal": null,
+      "UpperThresholdNonCritical": null
+    },
+    {
+      "@odata.id": "/redfish/v1/Chassis/System.Embedded.1/Sensors/Voltages/iDRAC.Embedded.1#PS1Voltage",
+      "LowerThresholdCritical": null,
+      "LowerThresholdFatal": null,
+      "LowerThresholdNonCritical": null,
+      "MaxReadingRange": 0,
+      "MemberID": "iDRAC.Embedded.1#PS1Voltage",
+      "MinReadingRange": 0,
+      "Name": "PS1 Voltage 1",
+      "PhysicalContext": "PowerSupply",
+      "ReadingVolts": 120.0,
+      "RelatedItem": {
+        "@odata.id": "/redfish/v1/Chassis/System.Embedded.1/Power/PowerSupplies/PSU.Slot.1"
+      },
+      "SensorNumber": 108,
+      "Status": {
+        "Health": "OK",
+        "State": "Enabled"
+      },
+      "UpperThresholdCritical": null,
+      "UpperThresholdFatal": null,
+      "UpperThresholdNonCritical": null
+    },
+    {
+      "@odata.id": "/redfish/v1/Chassis/System.Embedded.1/Sensors/Voltages/iDRAC.Embedded.1#PS2Voltage",
+      "LowerThresholdCritical": null,
+      "LowerThresholdFatal": null,
+      "LowerThresholdNonCritical": null,
+      "MaxReadingRange": 0,
+      "MemberID": "iDRAC.Embedded.1#PS2Voltage",
+      "MinReadingRange": 0,
+      "Name": "PS2 Voltage 2",
+      "PhysicalContext": "PowerSupply",
+      "ReadingVolts": 120.0,
+      "RelatedItem": {
+        "@odata.id": "/redfish/v1/Chassis/System.Embedded.1/Power/PowerSupplies/PSU.Slot.2"
+      },
+      "SensorNumber": 109,
+      "Status": {
+        "Health": "OK",
+        "State": "Enabled"
+      },
+      "UpperThresholdCritical": null,
+      "UpperThresholdFatal": null,
+      "UpperThresholdNonCritical": null
+    }
+  ]
+}

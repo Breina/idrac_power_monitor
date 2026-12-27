@@ -1,4 +1,7 @@
 """Redfish backend (iDRAC 7/8/9) through a full Home Assistant setup."""
+import json
+from pathlib import Path
+
 from homeassistant.config_entries import ConfigEntryState
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers import entity_registry as er
@@ -7,7 +10,43 @@ from pytest_homeassistant_custom_component.test_util.aiohttp import AiohttpClien
 from custom_components.idrac_power import redfish
 from custom_components.idrac_power.const import DOMAIN
 
-from .common import BASE, CHASSIS, CONFIG, IDRAC8, serve, setup
+from .common import BASE, CHASSIS, CONFIG, IDRAC8, MANAGER, serve, setup
+
+FIXTURES = Path(__file__).parent / 'fixtures'
+
+
+def fixture(name: str) -> dict:
+    return json.loads((FIXTURES / name).read_text())
+
+
+async def test_idrac7_member_id_capital_d_and_reading_rpm(
+        hass: HomeAssistant, aioclient_mock: AiohttpClientMocker):
+    """#62: iDRAC 7 (firmware 2.30) spells it MemberID and reports fan speed as ReadingRPM."""
+    resources = dict(IDRAC8)
+    resources[MANAGER] = {'FirmwareVersion': '2.30.30.30'}
+    resources[f'{CHASSIS}/Power'] = fixture('idrac7_power.json')
+    resources[f'{CHASSIS}/Thermal'] = fixture('idrac7_thermal.json')
+    serve(aioclient_mock, resources)
+    entry = await setup(hass)
+    assert entry.state is ConfigEntryState.LOADED
+
+    registry = er.async_get(hass)
+
+    def state(domain: str, suffix: str) -> str:
+        entity_id = registry.async_get_entity_id(domain, DOMAIN, 'CN123_PowerEdge R720_' + suffix)
+        assert entity_id is not None, suffix
+        return hass.states.get(entity_id).state
+
+    assert state('sensor', 'power') == '240'
+    assert state('sensor', 'fan_0x17||Fan.Embedded.1') == '1920'
+    assert state('sensor', 'fan_0x17||Fan.Embedded.2') == '1800'
+    assert state('sensor', 'temp_iDRAC.Embedded.1#SystemBoardInletTemp') == '18'
+    assert state('sensor', 'temp_iDRAC.Embedded.1#CPU1Temp') == '32'
+    assert state('sensor', 'temp_iDRAC.Embedded.1#CPU2Temp') == '33'
+    assert state('binary_sensor', 'psu_PSU.Slot.1') == 'off'
+    assert state('binary_sensor', 'psu_PSU.Slot.2') == 'off'
+    assert state('sensor', 'psu_volts_PSU.Slot.1') == '264'
+    assert state('sensor', 'psu_volts_PSU.Slot.2') == '264'
 
 
 async def test_idrac8_entities_keep_1x_unique_ids(hass: HomeAssistant, aioclient_mock: AiohttpClientMocker):

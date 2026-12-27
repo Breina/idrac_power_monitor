@@ -286,7 +286,7 @@ class IdracRedfish(IdracClient):
         skipped = 0
         for supply in supplies:
             status = supply.get('Status') or {}
-            psu_id = stable_id(supply, 'MemberId', 'Id')
+            psu_id = stable_id(supply, 'MemberId', 'MemberID', 'Id')
             if psu_id is None:
                 skipped += 1
                 continue
@@ -423,13 +423,13 @@ class IdracRedfish(IdracClient):
             if thermal is not None:
                 skipped = {'fans': 0, 'temperatures': 0}
                 for fan in thermal.get('Fans') or []:
-                    if (fan_id := stable_id(fan, 'MemberId')) is None:
+                    if (fan_id := stable_id(fan, 'MemberId', 'MemberID')) is None:
                         skipped['fans'] += 1
                         continue
                     data.fans[fan_id] = Reading(fan.get('FanName') or fan.get('Name') or fan_id,
-                                                as_number(fan.get('Reading')))
+                                                as_number(fan.get('Reading', fan.get('ReadingRPM'))))
                 for temp in thermal.get('Temperatures') or []:
-                    if (temp_id := stable_id(temp, 'MemberId')) is None:
+                    if (temp_id := stable_id(temp, 'MemberId', 'MemberID')) is None:
                         skipped['temperatures'] += 1
                         continue
                     data.temperatures[temp_id] = Reading(temp.get('Name') or temp_id,

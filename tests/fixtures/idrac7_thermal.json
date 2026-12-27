@@ -1,0 +1,125 @@
+{
+  "@odata.context": "/redfish/v1/$metadata#Chassis/Members/System.Embedded.1/Thermal/$entity",
+  "@odata.id": "/redfish/v1/Chassis/System.Embedded.1/Thermal",
+  "@odata.type": "#Thermal.1.0.0.Thermal",
+  "Description": "Represents the properties for Temperature and Cooling",
+  "Fans": [
+    {
+      "@odata.id": "/redfish/v1/Chassis/System.Embedded.1/Sensors/Fans/0x17||Fan.Embedded.1",
+      "FanName": "System Board Fan1",
+      "LowerThresholdCritical": 360,
+      "LowerThresholdFatal": 360,
+      "LowerThresholdNonCritical": 480,
+      "MaxReadingRange": 197,
+      "MemberID": "0x17||Fan.Embedded.1",
+      "MinReadingRange": 139,
+      "PhysicalContext": "SystemBoard",
+      "ReadingRPM": 1920,
+      "RelatedItem": {
+        "@odata.id": "/redfish/v1/Chassis/System.Embedded.1"
+      },
+      "Status": {
+        "Health": "OK",
+        "State": "Enabled"
+      },
+      "UpperThresholdCritical": null,
+      "UpperThresholdFatal": null,
+      "UpperThresholdNonCritical": null
+    },
+    {
+      "@odata.id": "/redfish/v1/Chassis/System.Embedded.1/Sensors/Fans/0x17||Fan.Embedded.2",
+      "FanName": "System Board Fan2",
+      "LowerThresholdCritical": 360,
+      "LowerThresholdFatal": 360,
+      "LowerThresholdNonCritical": 480,
+      "MaxReadingRange": 197,
+      "MemberID": "0x17||Fan.Embedded.2",
+      "MinReadingRange": 139,
+      "PhysicalContext": "SystemBoard",
+      "ReadingRPM": 1800,
+      "RelatedItem": {
+        "@odata.id": "/redfish/v1/Chassis/System.Embedded.1"
+      },
+      "Status": {
+        "Health": "OK",
+        "State": "Enabled"
+      },
+      "UpperThresholdCritical": null,
+      "UpperThresholdFatal": null,
+      "UpperThresholdNonCritical": null
+    }
+  ],
+  "Id": "Thermal",
+  "Name": "Thermal",
+  "Temperatures": [
+    {
+      "@odata.id": "/redfish/v1/Chassis/System.Embedded.1/Sensors/Temperatures/iDRAC.Embedded.1#SystemBoardInletTemp",
+      "LowerThresholdCritical": -7,
+      "LowerThresholdFatal": -7,
+      "LowerThresholdNonCritical": 3,
+      "MaxReadingRangeTemp": 19,
+      "MemberID": "iDRAC.Embedded.1#SystemBoardInletTemp",
+      "MinReadingRangeTemp": 13,
+      "Name": "System Board Inlet Temp",
+      "PhysicalContext": "Intake",
+      "ReadingCelsius": 18,
+      "RelatedItem": {
+        "@odata.id": "/redfish/v1/Chassis/System.Embedded.1"
+      },
+      "SensorNumber": 4,
+      "Status": {
+        "Health": "OK",
+        "State": "Enabled"
+      },
+      "UpperThresholdCritical": 47,
+      "UpperThresholdFatal": 47,
+      "UpperThresholdNonCritical": 42
+    },
+    {
+      "@odata.id": "/redfish/v1/Chassis/System.Embedded.1/Sensors/Temperatures/iDRAC.Embedded.1#CPU1Temp",
+      "LowerThresholdCritical": 3,
+      "LowerThresholdFatal": 3,
+      "LowerThresholdNonCritical": 8,
+      "MaxReadingRangeTemp": 19,
+      "MemberID": "iDRAC.Embedded.1#CPU1Temp",
+      "MinReadingRangeTemp": 13,
+      "Name": "CPU1 Temp",
+      "PhysicalContext": "CPU",
+      "ReadingCelsius": 32,
+      "RelatedItem": {
+        "@odata.id": "/redfish/v1/Systems/System.Embedded.1/Processors/CPU.Socket.1"
+      },
+      "SensorNumber": 14,
+      "Status": {
+        "Health": "OK",
+        "State": "Enabled"
+      },
+      "UpperThresholdCritical": 89,
+      "UpperThresholdFatal": 89,
+      "UpperThresholdNonCritical": 84
+    },
+    {
+      "@odata.id": "/redfish/v1/Chassis/System.Embedded.1/Sensors/Temperatures/iDRAC.Embedded.1#CPU2Temp",
+      "LowerThresholdCritical": 3,
+      "LowerThresholdFatal": 3,
+      "LowerThresholdNonCritical": 8,
+      "MaxReadingRangeTemp": 19,
+      "MemberID": "iDRAC.Embedded.1#CPU2Temp",
+      "MinReadingRangeTemp": 13,
+      "Name": "CPU2 Temp",
+      "PhysicalContext": "CPU",
+      "ReadingCelsius": 33,
+      "RelatedItem": {
+        "@odata.id": "/redfish/v1/Systems/System.Embedded.1/Processors/CPU.Socket.2"
+      },
+      "SensorNumber": 15,
+      "Status": {
+        "Health": "OK",
+        "State": "Enabled"
+      },
+      "UpperThresholdCritical": 89,
+      "UpperThresholdFatal": 89,
+      "UpperThresholdNonCritical": 84
+    }
+  ]
+}
